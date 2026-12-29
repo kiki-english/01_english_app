@@ -1,0 +1,192 @@
+[
+  {
+    "id": "S001",
+    "source": "daily",
+    "category": "日常表达与个人感受",
+    "en": "Honestly, I just need a quiet moment to clear my head.",
+    "zh": "说真的，我只是需要安静一会儿，理理思绪。",
+    "tone": "坦诚、放松、带一点需要独处的松弛感",
+    "chunk": "Honestly, (停顿) / I just need a / quiet moment / to clear my head.",
+    "focus": "口语说 clear my head（理清思绪），不说 clear my brain；need a 连读成 nee-da。",
+    "scene": "信息太多、想安静喘口气或整理思路时",
+    "audio": "audio/S001.mp3",
+    "notes": {
+      "modern_us": "本身就是 2026 美语超高频地道表达！也常说：I just need a minute to myself.",
+      "linking": "Honestly 尾音轻顿；need_a 辅元连读成 nee-da；quiet_moment 中 /t/ 遇 /m/ 失去爆破。",
+      "scene": "信息过载、忙完一阵想安静独处喘口气、理清思绪时。",
+      "alt": "I just need some quiet time to recharge.（我只是需要安静充会儿电。）",
+      "pitfall": "“理清思绪”地道说 clear my head，不要直译成 clear my brain。"
+    }
+  },
+  {
+    "id": "S002",
+    "source": "daily",
+    "category": "请求、解释与拒绝",
+    "en": "Let's just keep it simple for now.",
+    "zh": "咱们先让它简单一点吧，目前不搞复杂。",
+    "tone": "务实、平和、不折腾的沟通语气",
+    "chunk": "Let's just / keep it simple / for now.",
+    "focus": "keep it 连读成 kee-pit；句尾加 for now 表示“眼下先这样”，非常地道。",
+    "scene": "做计划、做产品或商量事情不想一开始太复杂时",
+    "audio": "audio/S002.mp3",
+    "notes": {
+      "modern_us": "本身就是 2026 美语职场与日常超高频表达！也常简说：Let's not overcomplicate it.",
+      "linking": "Let's_just 连读顺滑；keep_it 辅元连读成 kee-pit；for_now 弱读成 fer-now。",
+      "scene": "做计划、聊方案或商量事情，想先化繁为简、跑通第一步时。",
+      "alt": "Let's stick to the basics for now.（咱们眼下先抓基础、不搞复杂。）",
+      "pitfall": "句尾加 for now 表示“眼下先这样”，语气比直接说 Let's keep it simple 更留有余地。"
+    }
+  },
+  {
+    "id": "S003",
+    "source": "daily",
+    "category": "思考、观点与看法",
+    "en": "I'm still kind of figuring out what works best.",
+    "zh": "我还在摸索哪种方式最顺手、最有效。",
+    "tone": "思考中、不急于下定论的自然口吻",
+    "chunk": "I'm still / kind of figuring out / what works best.",
+    "focus": "kind of 弱读成 kin-da 缓冲语气；表示“管用/有效”直接用动词 work。",
+    "scene": "正在尝试新方法、调整生活或工作节奏时",
+    "audio": "audio/S003.mp3",
+    "notes": {
+      "modern_us": "2026 美语超自然的真实口吻！口语里 kind of 必弱读成 kinda。",
+      "linking": "kind_of 弱读连成 kin-da；figuring_out 辅元连读成 fig-ger-ring-out；what_works 中 /t/ 失去爆破。",
+      "scene": "正在尝试新工具、调整生活或工作节奏，还没最终定型时。",
+      "alt": "I'm still testing out what fits me best.（我还在摸索哪种最适合我。）",
+      "pitfall": "表达“管用/有效”直接用动词 work，不要总说 is effective（偏书面）。"
+    }
+  },
+  {
+    "id": "S004",
+    "source": "daily",
+    "category": "社交、聊天与回应",
+    "en": "Oh, that actually makes a lot of sense.",
+    "zh": "哦，这么说其实很有道理。",
+    "tone": "恍然大悟、真诚认同的接话语气",
+    "chunk": "Oh, / that actually / makes a lot of sense.",
+    "focus": "注意第三人称单数 makes 加 s；a lot of 常连读成 a-lot-ta。",
+    "scene": "聊天时赞同对方观点、觉得对方说到了点子上",
+    "audio": "audio/S004.mp3",
+    "notes": {
+      "modern_us": "本身就是 2026 美语聊天高频神句！也可说：Oh, totally makes sense!",
+      "linking": "that_actually 中 /t/ 轻闪连读；makes_a 连读成 may-ksa；a_lot_of 口语连成 a-lot-ta。",
+      "scene": "聊天听懂对方思路、真诚赞同“说得太有道理了”时。",
+      "alt": "That's a really good point.（你说得很有道理。）",
+      "pitfall": "主语 that 是单数，动词 makes 别漏掉 -s；sense 为不可数名词不加 -s。"
+    }
+  },
+  {
+    "id": "S005",
+    "source": "daily",
+    "category": "情绪、关系与沟通",
+    "en": "I don't really feel like doing much today.",
+    "zh": "我今天其实不太想多折腾，不想干太多事。",
+    "tone": "慵懒、真实、不勉强自己的日常状态",
+    "chunk": "I don't really / feel like / doing much today.",
+    "focus": "feel like 后面接动作必须用 -ing 形式（doing），不能用动词原形。",
+    "scene": "周末或累了的时候，向朋友或家人表达今天想休息",
+    "audio": "audio/S005.mp3",
+    "notes": {
+      "modern_us": "本身就是 2026 美语周末慵懒日常原声！也可说：I'm just gonna take it easy today.",
+      "linking": "don't_really 中 /t/ 失去爆破；feel_like 双 L 合并拉长一点不断气；much_today 轻滑过渡。",
+      "scene": "周末或累了的时候，跟家人朋友说今天不想折腾、只想躺平放松。",
+      "alt": "I'm kind of in a chill mood today.（我今天只想慢悠悠歇着。）",
+      "pitfall": "feel like 后接动作必须用动词 -ing 形式（doing），千万不能说 feel like to do。"
+    }
+  },
+  {
+    "id": "S006",
+    "source": "daily",
+    "category": "临场反应与自然衔接",
+    "en": "I'm just taking it one step at a time, you know?",
+    "zh": "我就是一步一步来，不着急，你懂吧？",
+    "tone": "稳健、有节奏感、带互动气口",
+    "chunk": "I'm just taking it / one step at a time, / you know?",
+    "focus": "固定搭配 one step at a time；句尾上扬的 you know? 是母语者高频气口。",
+    "scene": "面对长期目标或新事物，表达自己稳扎稳打的心态",
+    "audio": "audio/S006.mp3",
+    "notes": {
+      "modern_us": "本身就是 2026 美语极自然的日常金句！句尾带个轻扬的 you know? 瞬间像老外。",
+      "linking": "taking_it 辅元连读成 tay-king-it；step_at_a 连续辅元连读成 ste-pa-ta。",
+      "scene": "面对长期计划（如减脂、学英语、做项目），表达稳扎稳打不焦虑的心态。",
+      "alt": "I'm just taking things day by day.（我就是一天一天稳着来。）",
+      "pitfall": "固定搭配是 one step at a time，不要漏掉介词 at 或冠词 a。"
+    }
+  },
+  {
+    "id": "S007",
+    "source": "daily",
+    "category": "社交、聊天与回应",
+    "en": "I mean, I get what you're saying, though.",
+    "zh": "我的意思是，不过我明白你想表达什么。",
+    "tone": "温和转折、既理解对方又有自己想法",
+    "chunk": "I mean, / I get what you're saying, / though.",
+    "focus": "口语“明白你的意思”用 get 比 understand 更轻巧；though 放句尾表转折。",
+    "scene": "讨论出现分歧时，先表示理解对方再补充自己看法",
+    "audio": "audio/S007.mp3",
+    "notes": {
+      "modern_us": "2026 美语高情商沟通必会句！句尾放一个 though 柔和转折，比句首说 But 舒服得多。",
+      "linking": "I_mean 轻快开场；what_you're 中 /t/ + /j/ 可轻微同化；saying,_though 稍作气口微扬。",
+      "scene": "讨论有不同意见时，先真诚肯定“我懂你意思”，再引出自己的想法。",
+      "alt": "I hear where you're coming from, though.（不过我理解你的出发点。）",
+      "pitfall": "口语表达“明白你意思”用 get 比 understand 更轻巧；though 放句尾表“不过”。"
+    }
+  },
+  {
+    "id": "S008",
+    "source": "daily",
+    "category": "工作与职场交流",
+    "en": "Here's what I have in mind right now.",
+    "zh": "我脑子里目前大概是这么想的。",
+    "tone": "分享创意、抛出初步方案的开放语气",
+    "chunk": "Here's / what I have in mind / right now.",
+    "focus": "“脑海里的想法/打算”固定用 in mind，不要直译成 in my brain。",
+    "scene": "和搭档或 AI 碰撞点子、分享初步构思时",
+    "audio": "audio/S008.mp3",
+    "notes": {
+      "modern_us": "本身就是 2026 美语开会/脑暴超高频句！也可说：Here's what I'm thinking.",
+      "linking": "what_I 闪音辅元连读成 wha-dai；have_in 连读成 ha-vin；right_now 中 /t/ 失去爆破。",
+      "scene": "和搭档、同事或 AI 碰撞点子、抛出自己初步构思时。",
+      "alt": "Here's my rough idea so far.（这是我目前的大致想法。）",
+      "pitfall": "“脑子里的想法”固定用 in mind，千万不要直译成 in my brain。"
+    }
+  },
+  {
+    "id": "S009",
+    "source": "daily",
+    "category": "情绪、关系与沟通",
+    "en": "It doesn't have to be perfect right away.",
+    "zh": "它不需要一开始就十全十美。",
+    "tone": "宽慰、降低完美主义焦虑的温柔语气",
+    "chunk": "It doesn't have to / be perfect / right away.",
+    "focus": "“不必”用 doesn't have to（弱读 haf-ta），千万别用表“严禁”的 mustn't。",
+    "scene": "安慰自己或别人放轻松、先做出来再慢慢改时",
+    "audio": "audio/S009.mp3",
+    "notes": {
+      "modern_us": "本身就是 2026 美语治愈系高频鼓励句！也可说：Done is better than perfect.",
+      "linking": "doesn't_have 中 /t/ 轻化；have_to 必清化连读成 haf-ta；right_away 辅元连读成 righ-ta-way。",
+      "scene": "安慰自己或朋友放下完美主义，先做第一版再慢慢迭代时。",
+      "alt": "We can always polish it later.（咱们后面随时都能再打磨。）",
+      "pitfall": "“不必/不需要”用 doesn't have to，千万别误用表示“严禁”的 mustn't。"
+    }
+  },
+  {
+    "id": "S010",
+    "source": "daily",
+    "category": "临场反应与自然衔接",
+    "en": "Anyway, let's just see how it goes.",
+    "zh": "不管怎么说，咱们先看看情况再说吧。",
+    "tone": "洒脱、顺其自然、适合收尾话题",
+    "chunk": "Anyway, / let's just see / how it goes.",
+    "focus": "Anyway 放句首自然收尾；“走着瞧/看发展”地道说法是 see how it goes。",
+    "scene": "聊完一件事暂时没有定论，决定先试着走一步看一步",
+    "audio": "audio/S010.mp3",
+    "notes": {
+      "modern_us": "本身就是 2026 美语自然收尾神句！也可说：Anyway, we'll play it by ear.",
+      "linking": "Anyway 轻顿转场；let's_just 连读轻滑；how_it_goes 连读成 how-wit-goes。",
+      "scene": "事情暂时没定论，决定先试一步看后续发展、顺其自然收尾话题时。",
+      "alt": "Let's just take it from there.（咱们先这样，到时候看情况再说。）",
+      "pitfall": "“走着瞧/看发展”地道说法是 see how it goes，不要直译成 walk and see。"
+    }
+  }
+]

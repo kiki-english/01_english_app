@@ -1,0 +1,23 @@
+{
+  "name": "口语跟读 · 5遍×4轮",
+  "short_name": "口语跟读",
+  "description": "经典句 + 个人短句 · 每句 5遍×4轮=20遍 · 滚动循环计划",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F7FA",
+  "theme_color": "#F5F7FA",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

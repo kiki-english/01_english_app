@@ -6,3 +6,10 @@ node_modules/
 Thumbs.db
 *.log
 *.zip
+*.pyc
+__pycache__/
+_backup_old/
+samples/
+放行手机访问端口.bat
+data/raw_900.txt
+data/clean_report.json

@@ -1,1254 +1,542 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>成人日常500句 · 真人气口闪句跟读 V1.0</title>
-  <style>
-    :root {
-      --bg: #f6f7f5;
-      --card: #ffffff;
-      --text-main: #1f2421;
-      --text-sub: #5c6660;
-      --text-muted: #8d9690;
-      --accent: #2e6f56;
-      --accent-light: #e8f2ee;
-      --accent-hover: #235743;
-      --warm: #d97736;
-      --warm-light: #fdf1e8;
-      --border: #e3e7e4;
-      --radius: 16px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 540px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* 顶部栏 */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 2px;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: 0.3px;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .settings-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-
-    .settings-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* 统计与 AI 解锁横条 */
-    .status-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-    }
-
-    .stats-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      color: var(--text-sub);
-    }
-
-    .stats-highlight {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 15px;
-    }
-
-    .unlock-bar-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg);
-      padding: 8px 12px;
-      border-radius: 10px;
-    }
-
-    .unlock-info {
-      flex: 1;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: #dfe4e1;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 5px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-
-    .ai-entry-btn {
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    .ai-entry-btn.locked {
-      background: #e4e7e5;
-      color: #828b85;
-    }
-
-    .ai-entry-btn.unlocked {
-      background: var(--warm);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(217, 119, 54, 0.3);
-    }
-
-    /* 主闪句卡片 */
-    .flash-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
-      position: relative;
-    }
-
-    .card-top-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .badge-id {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-light);
-      padding: 3px 10px;
-      border-radius: 6px;
-    }
-
-    .badge-category {
-      font-size: 12px;
-      color: var(--text-sub);
-      background: var(--bg);
-      padding: 3px 10px;
-      border-radius: 6px;
-    }
-
-    .daily-progress-pill {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* 英文主句区 */
-    .sentence-box {
-      padding: 8px 0;
-    }
-
-    .en-text {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.4;
-      letter-spacing: -0.2px;
-      margin-bottom: 10px;
-    }
-
-    .zh-text {
-      font-size: 16px;
-      color: var(--text-sub);
-      font-weight: 500;
-    }
-
-    .zh-hidden {
-      filter: blur(6px);
-      user-select: none;
-      cursor: pointer;
-    }
-
-    /* 语速切换与状态指示 */
-    .speed-toggle-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-      padding: 6px;
-      border-radius: 12px;
-      gap: 6px;
-    }
-
-    .speed-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-sub);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .speed-btn.active {
-      background: var(--card);
-      color: var(--accent);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-
-    /* 循环与跟读停顿指示器 */
-    .loop-monitor {
-      background: var(--accent-light);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
-
-    .loop-status-text {
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .repeat-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #c5dad1;
-      transition: all 0.2s;
-    }
-
-    .dot.done {
-      background: var(--accent);
-    }
-
-    .dot.active {
-      background: var(--warm);
-      transform: scale(1.25);
-    }
-
-    /* 细节解析区（语气、连读、重点、场景） */
-    .detail-list {
-      border-top: 1px dashed var(--border);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    .detail-item {
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-    }
-
-    .detail-label {
-      font-weight: 700;
-      color: var(--text-main);
-      min-width: 44px;
-      flex-shrink: 0;
-    }
-
-    .detail-val {
-      color: var(--text-sub);
-    }
-
-    .detail-val.highlight-tip {
-      color: #9c4a1a;
-      background: var(--warm-light);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    /* 底部主控按钮组 */
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 1fr 2fr 1fr;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .ctrl-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text-main);
-      padding: 14px 10px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s;
-    }
-
-    .ctrl-btn:active {
-      transform: scale(0.97);
-    }
-
-    .ctrl-btn.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-      font-size: 15px;
-      box-shadow: 0 4px 12px rgba(46, 111, 86, 0.25);
-    }
-
-    .ctrl-btn.primary.playing {
-      background: var(--warm);
-      border-color: var(--warm);
-      box-shadow: 0 4px 12px rgba(217, 119, 54, 0.25);
-    }
-
-    .sub-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 4px;
-    }
-
-    .text-link-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 12px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    /* 弹窗样式 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 26, 23, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--card);
-      width: 100%;
-      max-width: 440px;
-      border-radius: 20px;
-      padding: 22px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .close-btn {
-      background: var(--bg);
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-      color: var(--text-sub);
-    }
-
-    .setting-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .setting-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .setting-hint {
-      font-weight: 400;
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-
-    .option-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill-opt {
-      flex: 1;
-      min-width: 60px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-sub);
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .pill-opt.selected {
-      background: var(--accent-light);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .save-settings-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 13px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    /* 完成提示 toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1f2421;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-      z-index: 200;
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="口语跟读" />
+<meta name="theme-color" content="#F5F7FA" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" type="image/png" href="icon-180.png" />
+<title>口语跟读 · 5遍×4轮</title>
+<style>
+:root{
+  --bg:#F5F7FA; --card:#FFFFFF; --primary:#0052FF; --soft:#EEF3FF;
+  --ok:#00B578; --warn:#FF7A45; --text:#111827; --muted:#8B95A5;
+  --line:#E6EAF0; --warn-soft:#FFF1EB; --ok-soft:#E6F8F1;
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);overscroll-behavior:none;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.app{height:100dvh;min-height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;
+  padding:var(--st) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+.view{flex:1;min-height:0;display:none;flex-direction:column}
+.view.on{display:flex}
+
+/* ===== 主跟读页 ===== */
+.top{padding:10px 18px 0}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--primary);border-radius:4px;transition:width .3s}
+.toprow{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}
+.rounds{display:flex;gap:6px}
+.rounds b{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--card);color:var(--muted)}
+.rounds b.cur{background:var(--primary);color:#fff}
+.rounds b.ok{background:var(--ok-soft);color:var(--ok)}
+.daytag{font-size:12px;color:var(--muted);white-space:nowrap}
+.timer{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}
+.timer .bar{flex:1;height:3px}
+.timer .bar>i{background:var(--ok)}
+.timer strong{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600}
+
+.card{flex:1;min-height:0;margin:12px 16px 0;background:var(--card);border-radius:24px;
+  box-shadow:0 8px 28px rgba(17,24,39,.05);display:flex;flex-direction:column;padding:16px 20px;overflow:hidden}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.meta .src{color:var(--primary);background:var(--soft);padding:2px 8px;border-radius:999px;font-weight:600}
+.fit{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.fit-in{padding:6px 0}
+#en{font-weight:700;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+#zh{color:var(--muted);line-height:1.45;margin-top:.7em;overflow-wrap:anywhere}
+.reps{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.reps i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.reps i.d{background:var(--primary)}
+.reps i.c{background:var(--primary);box-shadow:0 0 0 4px var(--soft)}
+.donebox{text-align:center}
+.donebox .big{font-size:56px;color:var(--ok)}
+.donebox p{color:var(--muted);margin-top:6px;font-size:15px}
+.donebox button{margin-top:16px;padding:10px 18px;border-radius:999px;background:var(--soft);color:var(--primary);font-weight:600}
+
+.tags{display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 16px 0}
+.tags.on{display:flex}
+.tags button{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--card);color:var(--warn);border:1px solid var(--warn-soft)}
+.tags button.sel{background:var(--warn);color:#fff}
+
+.ctrl{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 6px}
+.pill{min-width:54px;font-size:13px;font-weight:600;padding:8px 10px;border-radius:999px;background:var(--soft);color:var(--primary)}
+.nav{width:44px;height:44px;border-radius:50%;font-size:18px;color:var(--muted);background:var(--card)}
+.play{width:78px;height:78px;border-radius:50%;background:var(--primary);color:#fff;
+  box-shadow:0 10px 26px rgba(0,82,255,.28);display:flex;align-items:center;justify-content:center}
+.play svg{width:30px;height:30px;fill:#fff}
+.sub{display:flex;gap:10px;padding:4px 16px 10px}
+.sub button{flex:1;padding:11px 0;border-radius:14px;font-size:14px;font-weight:600;background:var(--card);color:var(--text)}
+#markBtn{color:var(--warn)}
+#markBtn.on{background:var(--warn);color:#fff}
+
+/* 小讲解抽屉 */
+.mask{position:fixed;inset:0;background:rgba(17,24,39,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.mask.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:var(--card);
+  border-radius:22px 22px 0 0;padding:10px 20px calc(18px + var(--sb));max-height:72dvh;overflow-y:auto;
+  transform:translateY(105%);transition:transform .25s;z-index:21}
+.sheet.on{transform:none}
+.grab{width:38px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:17px;margin-bottom:6px}
+.note{padding:10px 0;border-bottom:1px solid var(--line)}
+.note:last-child{border:0}
+.note b{display:block;font-size:12px;color:var(--primary);margin-bottom:4px}
+.note p{font-size:15px;line-height:1.55}
+
+/* ===== 计划 / 设置 ===== */
+.page{overflow-y:auto;padding:14px 16px 24px;-webkit-overflow-scrolling:touch}
+.page h2{font-size:24px;margin:6px 4px 14px}
+.box{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.box h4{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px;border-radius:14px;
+  background:var(--bg);margin-bottom:8px;text-align:left;border:2px solid transparent}
+.opt.on{border-color:var(--primary);background:var(--soft)}
+.opt span{font-size:16px;font-weight:600}
+.opt small{color:var(--muted);font-size:13px}
+.opt.on small{color:var(--primary)}
+.stat{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.stat em{font-style:normal;font-weight:700}
+.stat em.blue{color:var(--primary)}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .no{font-size:12px;color:var(--muted);min-width:38px;padding-top:2px}
+.row .tx{flex:1;min-width:0}
+.row .tx div{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.row .tx p{font-size:13px;color:var(--muted);margin-top:2px}
+.row .tg{display:inline-block;font-size:11px;color:var(--warn);background:var(--warn-soft);padding:1px 7px;border-radius:999px;margin:4px 4px 0 0}
+.row .ic{width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--primary);font-size:13px;flex:none}
+.row .ic.x{background:var(--bg);color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+details summary{font-size:14px;font-weight:600;color:var(--primary);cursor:pointer;list-style:none}
+.plan-line{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--text)}
+.plan-line.cur{color:var(--primary);font-weight:700}
+.plan-line span:last-child{color:var(--muted)}
+.plan-line.cur span:last-child{color:var(--primary)}
+.rule{font-size:15px;line-height:1.8}
+.rule strong{color:var(--primary)}
+input,textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--text);outline:none}
+input:focus,textarea:focus{border-color:var(--primary);background:#fff}
+textarea{min-height:120px;resize:vertical}
+.hint{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.btn{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:12px;background:var(--primary);color:#fff;font-weight:600;font-size:15px}
+.btn.ghost{background:var(--soft);color:var(--primary)}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--sb));transform:translateX(-50%);background:var(--text);color:#fff;
+  font-size:14px;padding:9px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;white-space:nowrap}
+.toast.on{opacity:.92}
+
+.tabs{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+.tabs button{flex:1;padding:10px 0 8px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button.on{color:var(--primary);font-weight:600}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
 </head>
 <body>
+<div class="app">
 
-<div class="app-container">
-  <!-- 顶部标题与设置入口 -->
-  <header class="header">
-    <div class="brand">
-      <div class="brand-title">日常500句 · 真人气口闪句</div>
-      <div class="brand-sub">Project B · V1.0 本地跟读原型</div>
-    </div>
-    <button class="settings-btn" onclick="openSettings()">⚙️ 节奏设置</button>
-  </header>
-
-  <!-- 进度与 AI 解锁状态栏 -->
-  <section class="status-card">
-    <div class="stats-row">
-      <span>累计练习：<strong class="stats-highlight" id="statDays">1</strong> 天</span>
-      <span>已练新句：<strong class="stats-highlight" id="statUnique">0</strong> / <span id="statTotalPool">10</span> 句</span>
-      <span>今日推进：<strong class="stats-highlight" id="statDayIndex">第 1 组</strong></span>
-    </div>
-    <div class="unlock-bar-wrap">
-      <div class="unlock-info">
-        <div id="unlockStatusText">AI 场景对练解锁进度（满足 10天 或 20句 即可开启）</div>
-        <div class="progress-track">
-          <div class="progress-fill" id="unlockProgressFill"></div>
-        </div>
+  <!-- ① 主跟读页 -->
+  <section class="view on" id="v-main">
+    <div class="top">
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="toprow">
+        <div class="rounds" id="rounds"><b>R1</b><b>R2</b><b>R3</b><b>R4</b></div>
+        <div class="daytag" id="dayTag"></div>
       </div>
-      <button class="ai-entry-btn locked" id="aiEntryBtn" onclick="handleAiEntryClick()">🔒 AI对练</button>
+      <div class="timer"><span>今日</span><strong id="timeTx">00:00</strong>
+        <div class="bar"><i id="timeBar"></i></div><span id="remainTx"></span></div>
+    </div>
+
+    <div class="card">
+      <div class="meta"><span class="src" id="srcTx"></span><span id="noTx"></span></div>
+      <div class="fit" id="fitBox"><div class="fit-in" id="fitIn">
+        <div id="en"></div><div id="zh"></div>
+      </div></div>
+      <div class="reps" id="reps"></div>
+    </div>
+
+    <div class="tags" id="tags"></div>
+
+    <div class="ctrl">
+      <button class="pill" id="speedBtn">1.0x</button>
+      <button class="nav" id="prevBtn" aria-label="上一句">‹</button>
+      <button class="play" id="playBtn" aria-label="播放/暂停"></button>
+      <button class="nav" id="nextBtn" aria-label="下一句">›</button>
+      <button class="pill" id="gapBtn">停1秒</button>
+    </div>
+    <div class="sub">
+      <button id="markBtn">没读好</button>
+      <button id="noteBtn">小讲解 ▴</button>
     </div>
   </section>
 
-  <!-- 核心闪句卡片 -->
-  <main class="flash-card">
-    <div class="card-top-meta">
-      <div style="display:flex; gap:6px; align-items:center;">
-        <span class="badge-id" id="cardId">S001</span>
-        <span class="badge-category" id="cardCategory">日常表达与个人感受</span>
-      </div>
-      <span class="daily-progress-pill" id="dailyQueueIndicator">今日第 1 / 5 句</span>
-    </div>
+  <!-- ② 计划页 -->
+  <section class="view" id="v-plan"><div class="page" id="planPage"></div></section>
 
-    <div class="sentence-box">
-      <div class="en-text" id="cardEn">Honestly, I just need a quiet moment to clear my head.</div>
-      <div class="zh-text" id="cardZh" onclick="toggleZhBlur()" title="点击可遮挡/显示中文测试自己">说真的，我只是需要安静一会儿，理理思绪。</div>
+  <!-- ③ 设置页 -->
+  <section class="view" id="v-set"><div class="page">
+    <h2>设置</h2>
+    <div class="box">
+      <h4>固定节奏</h4>
+      <p class="rule">每句连续读 <strong>5 遍</strong>，顺序读完当天全部句子算 1 轮，共 <strong>4 轮</strong>（R1 → R4）。<br>
+        每句每天合计 <strong>5 × 4 = 20 遍</strong>。<br>
+        次日窗口往前滚动，滚到词库最后一句后自动回到第 1 句继续循环。<br>
+        音色：<strong>Jenny（女）/ Andrew（男）逐句交替</strong>，避免听觉疲劳。</p>
     </div>
-
-    <!-- 双速模式切换 -->
-    <div class="speed-toggle-row">
-      <button class="speed-btn active" id="modeNaturalBtn" onclick="setPlayMode('natural')">自然连读语流 (1.0x)</button>
-      <button class="speed-btn" id="modeSlowBtn" onclick="setPlayMode('slow')">慢速单读拆音 (0.72x)</button>
-      <button class="speed-btn" id="modeMixBtn" onclick="setPlayMode('mix')">首遍慢速+后连读</button>
+    <div class="box">
+      <h4>我的英文名</h4>
+      <input id="nameIn" maxlength="30" placeholder="如 KiKi" autocomplete="off" />
+      <p class="hint" id="namePreview"></p>
+      <button class="btn ghost" id="nameTest">▶ 试听新名字</button>
     </div>
-
-    <!-- 重复遍数与开口停顿监测 -->
-    <div class="loop-monitor">
-      <span class="loop-status-text" id="loopStatusText">准备就绪 · 点击下方开始自动跟读</span>
-      <div class="repeat-dots" id="repeatDots"></div>
+    <div class="box">
+      <h4>新增个人短句（Ctrl+V 粘贴）</h4>
+      <textarea id="pasteIn" placeholder="每行一句，英文后接中文即可，例如：&#10;I'm good, just a little tired. 我挺好，就是有点累。&#10;Let me think about it. | 让我想想。"></textarea>
+      <button class="btn" id="addBtn">添加到个人词库</button>
+      <p class="hint">新增句子保存在本机浏览器，没有 mp3 时用系统美音朗读；全量生成音频时可一并合成。</p>
+      <div id="customList" style="margin-top:8px"></div>
+      <button class="btn ghost" id="exportBtn" style="display:none">复制为 JSON（可并入 my_daily.json）</button>
     </div>
+    <div class="box"><div class="stat"><span>词库总句数</span><em id="libTotal"></em></div>
+      <p class="hint" id="libDetail"></p></div>
+  </div></section>
 
-    <!-- 结构化解析：语气、气口、重点、场景 -->
-    <div class="detail-list">
-      <div class="detail-item">
-        <span class="detail-label">语气</span>
-        <span class="detail-val" id="cardTone">放松、坦诚、带一点需要独处的松弛感</span>
-      </div>
-      <div class="detail-item">
-        <span class="detail-label">气口</span>
-        <span class="detail-val" id="cardChunk">Honestly, (停顿) / I just need a / quiet moment / to clear my head.</span>
-      </div>
-      <div class="detail-item">
-        <span class="detail-label">重点</span>
-        <span class="detail-val highlight-tip" id="cardFocus">口语说 clear my head（理清思绪），不说 clear my brain。</span>
-      </div>
-      <div class="detail-item">
-        <span class="detail-label">场景</span>
-        <span class="detail-val" id="cardScene">信息太多、想安静喘口气或整理思路时</span>
-      </div>
-    </div>
-
-    <!-- 控制按钮 -->
-    <div class="controls-grid">
-      <button class="ctrl-btn" onclick="prevSentence()">← 上一句</button>
-      <button class="ctrl-btn primary" id="playPauseBtn" onclick="togglePlayLoop()">▶ 开始跟读循环</button>
-      <button class="ctrl-btn" onclick="nextSentence()">下一句 →</button>
-    </div>
-  </main>
-
-  <div class="sub-actions">
-    <button class="text-link-btn" onclick="speakOnce()">🔊 单听一遍当前句</button>
-    <button class="text-link-btn" onclick="toggleZhBlur()">👁️ 遮挡/显示中文自测</button>
-    <button class="text-link-btn" onclick="advanceDayManually()">⏭️ 模拟进入明天(+推进新句)</button>
-  </div>
+  <nav class="tabs">
+    <button class="on" data-v="v-main"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>跟读</button>
+    <button data-v="v-plan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>计划</button>
+    <button data-v="v-set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>设置</button>
+  </nav>
 </div>
 
-<!-- 节奏设置弹窗 -->
-<div class="modal-backdrop" id="settingsModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <span class="modal-title">⚙️ 跟读节奏与滚动设置</span>
-      <button class="close-btn" onclick="closeSettings()">✕</button>
-    </div>
-
-    <div class="setting-group">
-      <div class="setting-label">
-        <span>每日练习句数</span>
-        <span class="setting-hint">上限10句，重在每天轻松完成</span>
-      </div>
-      <div class="option-pills" id="optDailyCount">
-        <button class="pill-opt" data-val="3" onclick="selectOpt('dailyCount', 3)">3 句</button>
-        <button class="pill-opt" data-val="5" onclick="selectOpt('dailyCount', 5)">5 句</button>
-        <button class="pill-opt" data-val="8" onclick="selectOpt('dailyCount', 8)">8 句</button>
-        <button class="pill-opt" data-val="10" onclick="selectOpt('dailyCount', 10)">10 句</button>
-      </div>
-    </div>
-
-    <div class="setting-group">
-      <div class="setting-label">
-        <span>每日新增推进步长</span>
-        <span class="setting-hint">不能超过每日练习句数</span>
-      </div>
-      <div class="option-pills" id="optDailyStep">
-        <button class="pill-opt" data-val="1" onclick="selectOpt('dailyStep', 1)">+1 句</button>
-        <button class="pill-opt" data-val="2" onclick="selectOpt('dailyStep', 2)">+2 句</button>
-        <button class="pill-opt" data-val="3" onclick="selectOpt('dailyStep', 3)">+3 句</button>
-        <button class="pill-opt" data-val="5" onclick="selectOpt('dailyStep', 5)">+5 句</button>
-      </div>
-    </div>
-
-    <div class="setting-group">
-      <div class="setting-label">
-        <span>单句自动重复遍数</span>
-        <span class="setting-hint">每遍后留出开口模仿时间</span>
-      </div>
-      <div class="option-pills" id="optRepeatTimes">
-        <button class="pill-opt" data-val="3" onclick="selectOpt('repeatTimes', 3)">3 遍</button>
-        <button class="pill-opt" data-val="5" onclick="selectOpt('repeatTimes', 5)">5 遍</button>
-        <button class="pill-opt" data-val="8" onclick="selectOpt('repeatTimes', 8)">8 遍</button>
-      </div>
-    </div>
-
-    <div class="setting-group">
-      <div class="setting-label">
-        <span>每遍播完跟读停顿间隔</span>
-        <span class="setting-hint">留给你张嘴跟读的空白时间</span>
-      </div>
-      <div class="option-pills" id="optPauseSec">
-        <button class="pill-opt" data-val="1.5" onclick="selectOpt('pauseSec', 1.5)">1.5 秒</button>
-        <button class="pill-opt" data-val="2.5" onclick="selectOpt('pauseSec', 2.5)">2.5 秒</button>
-        <button class="pill-opt" data-val="4" onclick="selectOpt('pauseSec', 4)">4.0 秒</button>
-      </div>
-    </div>
-
-    <div class="setting-group">
-      <div class="setting-label">
-        <span>AI 对话解锁条件（满足其一）</span>
-        <span class="setting-hint">默认：10天 或 20句</span>
-      </div>
-      <div class="option-pills" id="optUnlockRule">
-        <button class="pill-opt" data-val="standard" onclick="selectOpt('unlockRule', 'standard')">10天 / 20句 (标准)</button>
-        <button class="pill-opt" data-val="fast" onclick="selectOpt('unlockRule', 'fast')">3天 / 5句 (快速体验)</button>
-      </div>
-    </div>
-
-    <button class="save-settings-btn" onclick="saveAndApplySettings()">保存并应用设置</button>
-  </div>
-</div>
-
-<!-- AI 对话解锁预览弹窗（V2.0 商业接口预留） -->
-<div class="modal-backdrop" id="aiModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <span class="modal-title">💬 AI 英语搭子场景对练</span>
-      <button class="close-btn" onclick="closeAiModal()">✕</button>
-    </div>
-    <p style="font-size:14px; color:var(--text-sub); line-height:1.6;">
-      🎉 恭喜你已达到解锁门槛！在 V2.0 商业版中，这里将正式开启<strong>【AI 场景对话 + 错句自动闪回池】</strong>：
-    </p>
-    <div style="background:var(--bg); padding:12px 14px; border-radius:12px; font-size:13px; color:var(--text-main); display:flex; flex-direction:column; gap:6px;">
-      <div>✅ <strong>免费初次体验额度</strong>：赠送 3 轮真实场景英语对练</div>
-      <div>✅ <strong>自动抓错闪回</strong>：记录你的介词、时态与中式表达误差</div>
-      <div>🔒 <strong>持续对练服务</strong>：体验额度用完后按会员额度解锁，零浪费控制成本</div>
-    </div>
-    <button class="save-settings-btn" onclick="closeAiModal()">知道了，继续扎实跟读</button>
-  </div>
-</div>
-
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><h3>小讲解</h3><div id="notes"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="data/bundle.js"></script>
 <script>
-  /**
-   * =================================================================
-   * 1. 句库数据区（V1.0 初始 10 句，严格对齐研发规格数据结构）
-   * 未来扩充至 500 句时，只需按同样格式往数组里追加对象即可
-   * =================================================================
-   */
-  const SENTENCE_POOL = [
-    {
-      id: "S001",
-      category: "日常表达与个人感受",
-      en: "Honestly, I just need a quiet moment to clear my head.",
-      zh: "说真的，我只是需要安静一会儿，理理思绪。",
-      tone: "坦诚、放松、带一点需要独处的松弛感",
-      chunk: "Honestly, (停顿) / I just need a / quiet moment / to clear my head.",
-      focus: "口语说 clear my head（理清思绪），不说 clear my brain；need a 连读成 nee-da。",
-      scene: "信息太多、想安静喘口气或整理思路时"
-    },
-    {
-      id: "S002",
-      category: "请求、解释与拒绝",
-      en: "Let's just keep it simple for now.",
-      zh: "咱们先让它简单一点吧，目前不搞复杂。",
-      tone: "务实、平和、不折腾的沟通语气",
-      chunk: "Let's just / keep it simple / for now.",
-      focus: "keep it 连读成 kee-pit；句尾加 for now 表示“眼下先这样”，非常地道。",
-      scene: "做计划、做产品或商量事情不想一开始太复杂时"
-    },
-    {
-      id: "S003",
-      category: "思考、观点与看法",
-      en: "I'm still kind of figuring out what works best.",
-      zh: "我还在摸索哪种方式最顺手、最有效。",
-      tone: "思考中、不急于下定论的自然口吻",
-      chunk: "I'm still / kind of figuring out / what works best.",
-      focus: "kind of 弱读成 kin-da 缓冲语气；表示“管用/有效”直接用动词 work。",
-      scene: "正在尝试新方法、调整生活或工作节奏时"
-    },
-    {
-      id: "S004",
-      category: "社交、聊天与回应",
-      en: "Oh, that actually makes a lot of sense.",
-      zh: "哦，这么说其实很有道理。",
-      tone: "恍然大悟、真诚认同的接话语气",
-      chunk: "Oh, / that actually / makes a lot of sense.",
-      focus: "注意第三人称单数 makes 加 s；a lot of 常连读成 a-lot-ta。",
-      scene: "聊天时赞同对方观点、觉得对方说到了点子上"
-    },
-    {
-      id: "S005",
-      category: "情绪、关系与沟通",
-      en: "I don't really feel like doing much today.",
-      zh: "我今天其实不太想多折腾，不想干太多事。",
-      tone: "慵懒、真实、不勉强自己的日常状态",
-      chunk: "I don't really / feel like / doing much today.",
-      focus: "feel like 后面接动作必须用 -ing 形式（doing），不能用动词原形。",
-      scene: "周末或累了的时候，向朋友或家人表达今天想休息"
-    },
-    {
-      id: "S006",
-      category: "临场反应与自然衔接",
-      en: "I'm just taking it one step at a time, you know?",
-      zh: "我就是一步一步来，不着急，你懂吧？",
-      tone: "稳健、有节奏感、带互动气口",
-      chunk: "I'm just taking it / one step at a time, / you know?",
-      focus: "固定搭配 one step at a time；句尾上扬的 you know? 是母语者高频气口。",
-      scene: "面对长期目标或新事物，表达自己稳扎稳打的心态"
-    },
-    {
-      id: "S007",
-      category: "社交、聊天与回应",
-      en: "I mean, I get what you're saying, though.",
-      zh: "我的意思是，不过我明白你想表达什么。",
-      tone: "温和转折、既理解对方又有自己想法",
-      chunk: "I mean, / I get what you're saying, / though.",
-      focus: "口语“明白你的意思”用 get 比 understand 更轻巧；though 放句尾表转折。",
-      scene: "讨论出现分歧时，先表示理解对方再补充自己看法"
-    },
-    {
-      id: "S008",
-      category: "工作与职场交流",
-      en: "Here's what I have in mind right now.",
-      zh: "我脑子里目前大概是这么想的。",
-      tone: "分享创意、抛出初步方案的开放语气",
-      chunk: "Here's / what I have in mind / right now.",
-      focus: "“脑海里的想法/打算”固定用 in mind，不要直译成 in my brain。",
-      scene: "和搭档或 AI 碰撞点子、分享初步构思时"
-    },
-    {
-      id: "S009",
-      category: "情绪、关系与沟通",
-      en: "It doesn't have to be perfect right away.",
-      zh: "它不需要一开始就十全十美。",
-      tone: "宽慰、降低完美主义焦虑的温柔语气",
-      chunk: "It doesn't have to / be perfect / right away.",
-      focus: "“不必”用 doesn't have to（弱读 haf-ta），千万别用表“严禁”的 mustn't。",
-      scene: "安慰自己或别人放轻松、先做出来再慢慢改时"
-    },
-    {
-      id: "S010",
-      category: "临场反应与自然衔接",
-      en: "Anyway, let's just see how it goes.",
-      zh: "不管怎么说，咱们先看看情况再说吧。",
-      tone: "洒脱、顺其自然、适合收尾话题",
-      chunk: "Anyway, / let's just see / how it goes.",
-      focus: "Anyway 放句首自然收尾；“走着瞧/看发展”地道说法是 see how it goes。",
-      scene: "聊完一件事暂时没有定论，决定先试着走一步看一步"
-    }
-  ];
+/* ================= 常量 ================= */
+const KEY = 'ea_minimal_v1';
+const REPS = 5, ROUNDS = 4;
+const PLANS = { 5: 1, 8: 2, 10: 3 };          // 每日句数 -> 次日新增
+const TAGS = ['连读卡壳', '爆破音', '生词', '语序'];
+const NOTE_FIELDS = [['linking','连读 / 爆破音'],['modern_us','2026 现代美国人说法'],['scene','适用场景'],['alt','延伸替换'],['pitfall','易错点']];
+const INTRO = { // 自我介绍句：名字替换模板
+  C003: ["I'm {n}.", '我是{n}。'], C061: ["I'm {n}.", '我是{n}。'],
+  C077: ['My name is {n}.', '我叫{n}。'], C078: ['Just call me {n}.', '就叫我{n}吧。'],
+  C559: ['This is {n} speaking.', '我是{n}。（电话用语）']
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 
-  /**
-   * =================================================================
-   * 2. 本地存储与数据结构（预留 V3.0 云同步标准字段）
-   * =================================================================
-   */
-  const STORAGE_KEY = "project_b_adult_sentences_v1";
+/* ================= 状态 ================= */
+const S = Object.assign({
+  plan: 10, base: 0, day: 0, dayDate: today(), done: false,
+  pos: { r: 0, i: 0, k: 0 }, time: 0, timeDate: today(), avg: 0,
+  speed: 1, gap: 1, name: '', custom: [], marks: {}
+}, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+// 跨天：昨天已完成 → 窗口前滑一天；没完成 → 继续昨天的那组
+if (S.dayDate !== today()) { if (S.done) { S.day++; S.done = false; S.pos = { r: 0, i: 0, k: 0 }; } S.dayDate = today(); }
+if (S.timeDate !== today()) { S.time = 0; S.timeDate = today(); }
+save();
 
-  const DEFAULT_STATE = {
-    version: "1.0",
-    userId: "local_guest", // 预留未来云端账号绑定字段
-    updatedAt: new Date().toISOString(),
-    settings: {
-      dailyCount: 5,       // 每日练习句数: 3, 5, 8, 10
-      dailyStep: 2,        // 每日新增步长: 1, 2, 3, 5 (<= dailyCount)
-      repeatTimes: 5,      // 单句重复遍数: 3, 5, 8
-      pauseSec: 2,         // 跟读停顿间隔(秒): 1.5, 2, 2.5, 4
-      playMode: "natural", // natural | slow | mix
-      unlockRule: "standard" // standard (10天/20句) | fast (3天/5句)
-    },
-    progress: {
-      dayNumber: 1,                  // 当前滚动推进的天数批次
-      startOffset: 0,                // 今日队列在总词库中的起始偏移量
-      practiceDates: [],             // 累计打卡日期数组 ['2026-11-25', ...]
-      completedSentenceIds: [],      // 已完成过完整跟读流程的不同句子ID列表
-      mistakePool: []                // 预留 V2.0 错句闪回池数组
-    }
-  };
+/* ================= 词库 ================= */
+let CLASSIC = window.__CLASSIC_900__ || [], DAILY = window.__MY_DAILY__ || [];
+let LIB = [], items = [];
+function buildLib() {
+  const n = (S.name || '').trim();
+  LIB = [...CLASSIC, ...DAILY, ...S.custom].map((x, idx) => {
+    const it = { ...x, no: idx + 1 };
+    if (n && INTRO[x.id]) { it.en = INTRO[x.id][0].replace('{n}', n); it.zh = INTRO[x.id][1].replace('{n}', n); it.tts = true; }
+    if (!it.audio) it.tts = true;
+    return it;
+  });
+}
+const step = () => PLANS[S.plan] || 3;
+const W = () => Math.min(S.plan, LIB.length);
+const dayStart = d => { const N = LIB.length; return ((S.base + d * step()) % N + N) % N; };
+const dayItems = d => { const N = LIB.length, s = dayStart(d); return Array.from({ length: W() }, (_, j) => LIB[(s + j) % N]); };
+const estDays = () => { const N = LIB.length, w = W(); return N <= w ? 1 : Math.ceil((N - w) / step()) + 1; };
+const byId = id => LIB.find(x => x.id === id);
+function refreshItems() {
+  if (!LIB.length) { items = []; return; }
+  items = dayItems(S.day);
+  if (S.pos.i >= items.length) S.pos.i = items.length - 1;
+}
 
-  let appState = loadState();
-  let tempSettings = { ...appState.settings };
+/* ================= 播放引擎 ================= */
+const audio = new Audio(); audio.preload = 'auto';
+let playing = false, token = 0, gapTimer = null, tick = null, repStart = 0, lastFitId = null, wakeLock = null, ttsF = null, ttsM = null;
+// 男女声交替：奇数句 Jenny（女），偶数句 Andrew（男）；无 mp3 时用系统男/女美音同样交替
+const isMale = it => it && it.no % 2 === 0;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices().filter(v => /en[-_]US/i.test(v.lang));
+  ttsF = vs.find(v => /Jenny|Aria|Emma|Ava|Samantha|Zira|Female/i.test(v.name)) || vs[0] || null;
+  ttsM = vs.find(v => /Andrew|Guy|Brian|Christopher|Eric|David|Alex|Aaron|Fred|Male/i.test(v.name) && !/Female/i.test(v.name)) || ttsF;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 
-  // 运行时播放状态
-  let currentQueueIndex = 0; // 当前在今日队列中的第几句 (0 ~ dailyCount-1)
-  let isLoopPlaying = false;
-  let currentRepeatStep = 0; // 当前正在第几遍 (1 ~ repeatTimes)
-  let pauseTimer = null;
-  let countdownInterval = null;
-  let isZhBlurred = false;
+function speakTTS(text, onEnd, male) {
+  if (!('speechSynthesis' in window)) { setTimeout(onEnd, 1200); return; }
+  const u = new SpeechSynthesisUtterance(text), v = male ? ttsM : ttsF;
+  u.lang = 'en-US'; u.rate = S.speed * 0.95; if (v) u.voice = v;
+  u.onend = onEnd; u.onerror = () => setTimeout(onEnd, 600);
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function playItem(it, onEnd) {
+  const my = token;
+  const done = () => { if (my === token) onEnd(); };
+  if (it.tts) return speakTTS(it.en, done, isMale(it));
+  if (audio.dataset.src !== it.audio) { audio.src = it.audio; audio.dataset.src = it.audio; } else audio.currentTime = 0;
+  audio.defaultPlaybackRate = S.speed; audio.playbackRate = S.speed;
+  audio.onended = done;
+  audio.onerror = () => { if (my === token) speakTTS(it.en, done, isMale(it)); };
+  audio.play().catch(e => { if (my !== token) return; if (e.name === 'NotAllowedError') pause(); else speakTTS(it.en, done, isMale(it)); });
+}
+function stopSound() { token++; clearTimeout(gapTimer); audio.pause(); audio.onended = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
 
-  function loadState() {
+function playCurrent() {
+  stopSound(); repStart = Date.now();
+  playItem(items[S.pos.i], afterRep);
+}
+function afterRep() {
+  const dur = (Date.now() - repStart) / 1000 + S.gap;
+  S.avg = S.avg ? S.avg * 0.85 + dur * 0.15 : dur;
+  const p = S.pos; p.k++;
+  if (p.k >= REPS) { p.k = 0; p.i++; if (p.i >= items.length) { p.i = 0; p.r++; if (p.r >= ROUNDS) { p.r = ROUNDS; S.done = true; } } }
+  save(); renderMain();
+  if (p.r >= ROUNDS) { pause(); toast('今日 20 遍全部完成 🎉'); return; }
+  gapTimer = setTimeout(() => { if (playing) playCurrent(); }, S.gap * 1000);
+}
+async function play() {
+  if (!items.length || S.pos.r >= ROUNDS) return;
+  playing = true; renderPlayBtn(); playCurrent();
+  clearInterval(tick);
+  tick = setInterval(() => { S.time++; if (S.time % 5 === 0) save(); renderTimer(); }, 1000);
+  try { wakeLock = await navigator.wakeLock?.request('screen'); } catch (e) {}
+}
+function pause() {
+  playing = false; stopSound(); clearInterval(tick); save(); renderPlayBtn();
+  try { wakeLock?.release(); } catch (e) {} wakeLock = null;
+}
+function jump(d) {
+  if (S.pos.r >= ROUNDS) return;
+  const p = S.pos; p.k = 0; p.i += d;
+  if (p.i < 0) { if (p.r > 0) { p.r--; p.i = items.length - 1; } else p.i = 0; }
+  if (p.i >= items.length) { p.i = 0; p.r++; if (p.r >= ROUNDS) { p.r = ROUNDS; S.done = true; } }
+  save(); renderMain();
+  if (playing) { if (p.r >= ROUNDS) pause(); else playCurrent(); }
+}
+function previewOnce(it) { pause(); token++; playItem(it, () => {}); }
+
+/* ================= 渲染：主页 ================= */
+const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+const PAUSE_SVG = '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+function renderPlayBtn() { $('#playBtn').innerHTML = playing ? PAUSE_SVG : PLAY_SVG; }
+function renderTimer() {
+  const total = items.length * REPS * ROUNDS, p = S.pos;
+  const doneReps = Math.min(total, p.r * items.length * REPS + p.i * REPS + p.k);
+  const per = S.avg || (2.6 / S.speed + S.gap);
+  const remain = (total - doneReps) * per;
+  $('#timeTx').textContent = fmt(S.time);
+  $('#timeBar').style.width = (S.time + remain > 0 ? Math.min(100, S.time / (S.time + remain) * 100) : 100) + '%';
+  $('#remainTx').textContent = remain > 0 ? `约剩 ${Math.max(1, Math.round(remain / 60))} 分` : '已完成';
+}
+function fitText() {
+  const box = $('#fitBox'), inn = $('#fitIn'), en = $('#en'), zh = $('#zh');
+  let lo = 15, hi = 54, best = 15;
+  while (lo <= hi) {
+    const m = (lo + hi) >> 1;
+    en.style.fontSize = m + 'px'; zh.style.fontSize = Math.max(14, Math.round(m * 0.52)) + 'px';
+    if (inn.offsetHeight <= box.clientHeight) { best = m; lo = m + 1; } else hi = m - 1;
+  }
+  en.style.fontSize = best + 'px'; zh.style.fontSize = Math.max(14, Math.round(best * 0.52)) + 'px';
+}
+function renderMain() {
+  const p = S.pos, n = items.length, total = n * REPS * ROUNDS;
+  const doneReps = Math.min(total, p.r * n * REPS + p.i * REPS + p.k);
+  $('#progBar').style.width = (total ? doneReps / total * 100 : 0) + '%';
+  [...$('#rounds').children].forEach((b, idx) => b.className = idx < p.r ? 'ok' : idx === p.r ? 'cur' : '');
+  $('#dayTag').textContent = `第 ${S.day + 1} 天 · ${Math.min(p.i + 1, n)}/${n} 句`;
+  renderTimer(); renderPlayBtn();
+
+  const fin = p.r >= ROUNDS;
+  const it = items[p.i];
+  if (!n) { $('#fitIn').innerHTML = '<div id="en">词库未加载</div><div id="zh">请确认 data/bundle.js 存在</div>'; return; }
+  if (fin) {
+    lastFitId = null;
+    $('#fitIn').innerHTML = `<div class="donebox"><div class="big">✓</div><p>今日 ${n} 句 × 20 遍已全部完成<br>明天窗口自动往前滑 ${step()} 句</p><button id="againBtn">再练一遍</button></div>`;
+    $('#againBtn').onclick = () => { S.pos = { r: 0, i: 0, k: 0 }; save(); renderMain(); };
+    $('#srcTx').textContent = '完成'; $('#noTx').textContent = ''; $('#reps').innerHTML = '';
+    $('#markBtn').style.visibility = 'hidden'; $('#tags').classList.remove('on'); return;
+  }
+  $('#markBtn').style.visibility = '';
+  if (!$('#en') || lastFitId !== it.id + it.en) {
+    $('#fitIn').innerHTML = '<div id="en"></div><div id="zh"></div>';
+    $('#en').textContent = it.en; $('#zh').textContent = it.zh || '';
+    lastFitId = it.id + it.en; fitText();
+  }
+  $('#srcTx').textContent = it.source === 'classic' ? (it.category || '经典') : '个人';
+  $('#noTx').textContent = `#${it.no} / ${LIB.length} · ${isMale(it) ? 'Andrew ♂' : 'Jenny ♀'}`;
+  $('#reps').innerHTML = Array.from({ length: REPS }, (_, j) => `<i class="${j < p.k ? 'd' : j === p.k ? 'c' : ''}"></i>`).join('') + `<span>&nbsp;第 ${p.k + 1}/${REPS} 遍</span>`;
+  renderMark(it);
+}
+function renderMark(it) {
+  const m = S.marks[it.id];
+  $('#markBtn').classList.toggle('on', !!m);
+  $('#markBtn').textContent = m ? '已标记没读好 ✕' : '没读好';
+  $('#tags').classList.toggle('on', !!m);
+  $('#tags').innerHTML = m ? TAGS.map(t => `<button class="${m.tags.includes(t) ? 'sel' : ''}" data-t="${t}">${t}</button>`).join('') : '';
+}
+function renderNotes() {
+  const it = items[S.pos.i], nt = (it && it.notes) || {};
+  const html = NOTE_FIELDS.filter(([k]) => nt[k]).map(([k, label]) => `<div class="note"><b>${label}</b><p>${esc(nt[k])}</p></div>`).join('');
+  $('#notes').innerHTML = html || '<p class="empty">这句暂时没有讲解。</p>';
+}
+
+/* ================= 渲染：计划页 ================= */
+function rangeText(d) {
+  const N = LIB.length, s = dayStart(d), e = (s + W() - 1) % N;
+  return e >= s ? `#${s + 1} – #${e + 1}` : `#${s + 1} – #${N}，#1 – #${e + 1}`;
+}
+function itemRow(it, extra = '', btns = '') {
+  return `<div class="row"><span class="no">#${it.no}</span><div class="tx"><div>${esc(it.en)}</div><p>${esc(it.zh)}</p>${extra}</div>${btns}</div>`;
+}
+function renderPlan() {
+  const N = LIB.length, est = estDays();
+  const opts = [5, 8, 10].map(v => `<button class="opt ${S.plan === v ? 'on' : ''}" data-plan="${v}"><span>${v} 句/天</span><small>次日 +${PLANS[v]} 句${v === 10 ? '（默认）' : ''}</small></button>`).join('');
+  const todayList = items.map(it => itemRow(it, S.marks[it.id] ? '<span class="tg">没读好</span>' : '', `<button class="ic" data-pv="${it.id}">▶</button>`)).join('');
+  const marked = Object.entries(S.marks).map(([id, m]) => [byId(id), m]).filter(([it]) => it)
+    .sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
+  const markList = marked.length ? marked.map(([it, m]) => itemRow(it,
+    (m.tags.length ? m.tags : ['未分类']).map(t => `<span class="tg">${t}</span>`).join(''),
+    `<button class="ic" data-pv="${it.id}">▶</button><button class="ic x" data-unmark="${it.id}">✕</button>`)).join('')
+    : '<p class="empty">还没有标记。跟读时点「没读好」即可加入这里。</p>';
+  const lines = Array.from({ length: est }, (_, d) => `<div class="plan-line ${d === S.day ? 'cur' : ''}"><span>第 ${d + 1} 天</span><span>${rangeText(d)}</span></div>`).join('');
+  $('#planPage').innerHTML = `
+    <h2>计划</h2>
+    <div class="box"><h4>每日句数</h4>${opts}</div>
+    <div class="box">
+      <div class="stat"><span>词库总句数</span><em>${N} 句</em></div>
+      <div class="stat"><span>每天 / 次日新增</span><em>${W()} 句 / +${step()} 句</em></div>
+      <div class="stat"><span>预计滚完一遍</span><em class="blue">${est} 天</em></div>
+      <p class="hint">每句每天读满 20 遍；每句会在连续约 ${Math.ceil(W() / step())} 天里反复出现。滚到第 ${N} 句后自动回到第 1 句继续循环。</p>
+      <details style="margin-top:10px"><summary>查看完整滚动计划 ▾</summary><div style="margin-top:8px">${lines}</div></details>
+    </div>
+    <div class="box"><h4>第 ${S.day + 1} 天 · 今日列表（${rangeText(S.day)}）</h4>${todayList}</div>
+    <div class="box"><h4>「没读好」回看（${marked.length}）</h4>${markList}</div>`;
+}
+
+/* ================= 渲染：设置页 ================= */
+function renderSettings() {
+  const n = (S.name || '').trim();
+  $('#nameIn').value = S.name || '';
+  $('#namePreview').innerHTML = n ? `已替换 ${Object.keys(INTRO).length} 句自我介绍，如：<b>I'm ${esc(n)}.</b> 我是${esc(n)}。`
+    : '填写后自动替换自我介绍句（如 I\'m Kathy King. 我是凯西•金。）中的名字，并读出新名字。';
+  $('#nameTest').style.display = n ? '' : 'none';
+  $('#customList').innerHTML = S.custom.map((c, idx) => itemRow({ ...c, no: CLASSIC.length + DAILY.length + idx + 1 }, '', `<button class="ic x" data-del="${c.id}">✕</button>`)).join('');
+  $('#exportBtn').style.display = S.custom.length ? '' : 'none';
+  $('#libTotal').textContent = LIB.length + ' 句';
+  $('#libDetail').textContent = `经典 ${CLASSIC.length} + 个人 ${DAILY.length}${S.custom.length ? ' + 新增 ' + S.custom.length : ''}`;
+}
+function parsePaste(text) {
+  const lines = text.split(/\r?\n/).map(l => l.trim().replace(/^\s*(\d+[.、)]|[-•*])\s*/, '')).filter(Boolean);
+  const out = [], hasCJK = s => /[\u3400-\u9fff]/.test(s), hasLatin = s => /[A-Za-z]/.test(s);
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i]; let en = '', zh = '';
+    const sp = l.split(/\t|\s*[|｜]\s*/);
+    if (sp.length >= 2 && hasLatin(sp[0])) { en = sp[0]; zh = sp.slice(1).join(' '); }
+    else if (hasLatin(l) && hasCJK(l)) { const k = l.search(/[\u3400-\u9fff（【《“]/); en = l.slice(0, k); zh = l.slice(k); }
+    else if (hasLatin(l)) { en = l; if (lines[i + 1] && hasCJK(lines[i + 1]) && !hasLatin(lines[i + 1])) zh = lines[++i]; }
+    else continue;
+    en = en.trim().replace(/[\s\-–—:：]+$/, ''); zh = zh.trim();
+    if (en) out.push({ en, zh });
+  }
+  return out;
+}
+
+/* ================= 交互 ================= */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800); }
+function libChanged() { buildLib(); refreshItems(); lastFitId = null; save(); renderMain(); renderSettings(); }
+
+$('#playBtn').onclick = () => playing ? pause() : play();
+$('#prevBtn').onclick = () => jump(-1);
+$('#nextBtn').onclick = () => jump(1);
+$('#speedBtn').onclick = () => { S.speed = S.speed === 1 ? 0.75 : 1; audio.playbackRate = S.speed; renderOpts(); save(); };
+$('#gapBtn').onclick = () => { S.gap = S.gap === 1 ? 0 : 1; renderOpts(); save(); };
+function renderOpts() { $('#speedBtn').textContent = S.speed === 1 ? '1.0x' : '0.75x'; $('#gapBtn').textContent = `停${S.gap}秒`; }
+$('#markBtn').onclick = () => {
+  const it = items[S.pos.i]; if (!it) return;
+  if (S.marks[it.id]) delete S.marks[it.id]; else S.marks[it.id] = { tags: [], t: Date.now() };
+  save(); renderMark(it);
+};
+$('#tags').onclick = e => {
+  const t = e.target.dataset.t, it = items[S.pos.i]; if (!t || !it || !S.marks[it.id]) return;
+  const tg = S.marks[it.id].tags, k = tg.indexOf(t); k >= 0 ? tg.splice(k, 1) : tg.push(t);
+  save(); renderMark(it);
+};
+const openSheet = on => { if (on) renderNotes(); $('#sheet').classList.toggle('on', on); $('#mask').classList.toggle('on', on); };
+$('#noteBtn').onclick = () => openSheet(true);
+$('#mask').onclick = () => openSheet(false);
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === b.dataset.v));
+  if (b.dataset.v === 'v-plan') renderPlan();
+  if (b.dataset.v === 'v-set') renderSettings();
+  if (b.dataset.v === 'v-main') { lastFitId = null; renderMain(); }
+});
+$('#planPage').onclick = e => {
+  const el = e.target.closest('[data-plan],[data-pv],[data-unmark]'); if (!el) return;
+  if (el.dataset.plan) {
+    const v = +el.dataset.plan; if (v === S.plan) return;
+    pause(); S.base = dayStart(S.day); S.plan = v; S.day = 0; S.done = false; S.pos = { r: 0, i: 0, k: 0 };
+    refreshItems(); save(); renderPlan(); renderMain(); toast(`已切换：${v} 句/天，次日 +${PLANS[v]} 句`);
+  } else if (el.dataset.pv) { const it = byId(el.dataset.pv); if (it) previewOnce(it); }
+  else if (el.dataset.unmark) { delete S.marks[el.dataset.unmark]; save(); renderPlan(); }
+};
+let nameT;
+$('#nameIn').oninput = e => { clearTimeout(nameT); nameT = setTimeout(() => { S.name = e.target.value.trim(); libChanged(); }, 300); };
+$('#nameTest').onclick = () => { const n = (S.name || '').trim(); if (n) { pause(); speakTTS(`I'm ${n}.`, () => {}); } };
+$('#addBtn').onclick = () => {
+  const list = parsePaste($('#pasteIn').value);
+  if (!list.length) { toast('没识别到英文句子'); return; }
+  let seq = S.custom.reduce((m, c) => Math.max(m, +c.id.slice(1) || 0), 0);
+  list.forEach(x => S.custom.push({ id: 'U' + String(++seq).padStart(3, '0'), source: 'custom', category: '个人新增', en: x.en, zh: x.zh }));
+  $('#pasteIn').value = ''; libChanged(); toast(`已新增 ${list.length} 句`);
+};
+document.getElementById('v-set').addEventListener('paste', e => {   // 页面任意处 Ctrl+V 自动填入
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  const t = e.clipboardData.getData('text'); if (t) { $('#pasteIn').value = t; $('#pasteIn').focus(); e.preventDefault(); }
+});
+$('#customList').onclick = e => { const id = e.target.dataset.del; if (!id) return; S.custom = S.custom.filter(c => c.id !== id); delete S.marks[id]; libChanged(); };
+$('#exportBtn').onclick = async () => {
+  const txt = JSON.stringify(S.custom.map(({ id, en, zh }) => ({ id, source: 'daily', category: '个人新增', en, zh })), null, 2);
+  try { await navigator.clipboard.writeText(txt); toast('已复制 JSON'); } catch (e) { prompt('复制下面的 JSON：', txt); }
+};
+window.addEventListener('resize', () => { lastFitId = null; if ($('#v-main').classList.contains('on')) renderMain(); });
+document.addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); playing ? pause() : play(); } });
+
+/* ================= 启动 ================= */
+async function init() {
+  if (location.protocol.startsWith('http')) {   // HTTP 访问时读取最新 JSON
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return {
-          ...DEFAULT_STATE,
-          ...parsed,
-          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
-          progress: { ...DEFAULT_STATE.progress, ...(parsed.progress || {}) }
-        };
-      }
-    } catch (e) {
-      console.warn("读取本地记录失败，使用默认配置", e);
-    }
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const [c, d] = await Promise.all(['data/classic_900.json', 'data/my_daily.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.json())));
+      if (Array.isArray(c) && c.length) CLASSIC = c; if (Array.isArray(d)) DAILY = d;
+    } catch (e) {}
   }
-
-  function saveState() {
-    appState.updatedAt = new Date().toISOString();
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-    } catch (e) {
-      console.warn("保存本地记录失败", e);
-    }
-  }
-
-  // 记录今天有效练习日期（不要求连续）
-  function recordTodayPractice() {
-    const todayStr = new Date().toISOString().slice(0, 10);
-    if (!appState.progress.practiceDates.includes(todayStr)) {
-      appState.progress.practiceDates.push(todayStr);
-      saveState();
-    }
-  }
-
-  // 获取今日练习队列（按起始偏移量循环取 dailyCount 句）
-  function getTodayQueue() {
-    const count = Math.min(appState.settings.dailyCount, SENTENCE_POOL.length);
-    const start = appState.progress.startOffset % SENTENCE_POOL.length;
-    const queue = [];
-    for (let i = 0; i < count; i++) {
-      const idx = (start + i) % SENTENCE_POOL.length;
-      queue.push(SENTENCE_POOL[idx]);
-    }
-    return queue;
-  }
-
-  /**
-   * =================================================================
-   * 3. 界面渲染与解锁状态计算
-   * =================================================================
-   */
-  function renderAll() {
-    const queue = getTodayQueue();
-    if (currentQueueIndex >= queue.length) {
-      currentQueueIndex = 0;
-    }
-    const item = queue[currentQueueIndex];
-
-    // 渲染卡片内容
-    document.getElementById("cardId").textContent = item.id;
-    document.getElementById("cardCategory").textContent = item.category;
-    document.getElementById("dailyQueueIndicator").textContent = `今日第 ${currentQueueIndex + 1} / ${queue.length} 句`;
-    document.getElementById("cardEn").textContent = item.en;
-    document.getElementById("cardZh").textContent = item.zh;
-    document.getElementById("cardTone").textContent = item.tone;
-    document.getElementById("cardChunk").textContent = item.chunk;
-    document.getElementById("cardFocus").textContent = item.focus;
-    document.getElementById("cardScene").textContent = item.scene;
-
-    // 渲染语速按钮高亮
-    document.getElementById("modeNaturalBtn").classList.toggle("active", appState.settings.playMode === "natural");
-    document.getElementById("modeSlowBtn").classList.toggle("active", appState.settings.playMode === "slow");
-    document.getElementById("modeMixBtn").classList.toggle("active", appState.settings.playMode === "mix");
-
-    // 渲染重复圆点
-    renderRepeatDots();
-
-    // 渲染顶部统计与 AI 解锁条件
-    const daysCount = Math.max(1, appState.progress.practiceDates.length);
-    const uniqueCount = appState.progress.completedSentenceIds.length;
-
-    document.getElementById("statDays").textContent = daysCount;
-    document.getElementById("statUnique").textContent = uniqueCount;
-    document.getElementById("statTotalPool").textContent = SENTENCE_POOL.length;
-    document.getElementById("statDayIndex").textContent = `第 ${appState.progress.dayNumber} 轮`;
-
-    const targetDays = appState.settings.unlockRule === "fast" ? 3 : 10;
-    const targetSentences = appState.settings.unlockRule === "fast" ? 5 : 20;
-
-    const dayRatio = Math.min(1, daysCount / targetDays);
-    const sentRatio = Math.min(1, uniqueCount / targetSentences);
-    const bestRatio = Math.max(dayRatio, sentRatio);
-    const isUnlocked = daysCount >= targetDays || uniqueCount >= targetSentences;
-
-    document.getElementById("unlockProgressFill").style.width = `${Math.round(bestRatio * 100)}%`;
-
-    const aiBtn = document.getElementById("aiEntryBtn");
-    if (isUnlocked) {
-      document.getElementById("unlockStatusText").textContent = `🎉 已达标！AI 场景对练入口已免费解锁（含3轮体验）`;
-      aiBtn.className = "ai-entry-btn unlocked";
-      aiBtn.textContent = "✨ 进入AI对练";
-    } else {
-      document.getElementById("unlockStatusText").textContent = `AI 对练解锁：练习 ${daysCount}/${targetDays}天 或 新句 ${uniqueCount}/${targetSentences}句`;
-      aiBtn.className = "ai-entry-btn locked";
-      aiBtn.textContent = "🔒 AI对练";
-    }
-  }
-
-  function renderRepeatDots() {
-    const container = document.getElementById("repeatDots");
-    container.innerHTML = "";
-    const total = appState.settings.repeatTimes;
-    for (let i = 1; i <= total; i++) {
-      const dot = document.createElement("span");
-      dot.className = "dot";
-      if (i < currentRepeatStep) dot.classList.add("done");
-      if (i === currentRepeatStep && isLoopPlaying) dot.classList.add("active");
-      container.appendChild(dot);
-    }
-  }
-
-  /**
-   * =================================================================
-   * 4. 语音朗读与自动循环跟读引擎（系统内置 SpeechSynthesis）
-   * =================================================================
-   */
-  function getBestEnglishVoice() {
-    const voices = window.speechSynthesis.getVoices();
-    return (
-      voices.find(v => v.lang.includes("en-US") && (v.name.includes("Natural") || v.name.includes("Jenny") || v.name.includes("Aria") || v.name.includes("Samantha"))) ||
-      voices.find(v => v.lang.includes("en-US")) ||
-      voices.find(v => v.lang.startsWith("en"))
-    );
-  }
-
-  function speakText(text, rate, onEndCallback) {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    const voice = getBestEnglishVoice();
-    if (voice) utter.voice = voice;
-    utter.lang = "en-US";
-    utter.rate = rate;
-    utter.pitch = 1.0;
-
-    utter.onend = () => {
-      if (onEndCallback) onEndCallback();
-    };
-    utter.onerror = () => {
-      if (onEndCallback) onEndCallback();
-    };
-
-    window.speechSynthesis.speak(utter);
-  }
-
-  function speakOnce() {
-    stopPlayLoop();
-    const item = getTodayQueue()[currentQueueIndex];
-    const rate = appState.settings.playMode === "slow" ? 0.72 : 0.98;
-    document.getElementById("loopStatusText").textContent = "🔊 正在单遍示范朗读...";
-    speakText(item.en, rate, () => {
-      document.getElementById("loopStatusText").textContent = "示范结束 · 可随时开始循环跟读";
-    });
-  }
-
-  function togglePlayLoop() {
-    if (isLoopPlaying) {
-      stopPlayLoop();
-      document.getElementById("loopStatusText").textContent = "⏸ 已暂停跟读循环";
-    } else {
-      startPlayLoop();
-    }
-  }
-
-  function startPlayLoop() {
-    recordTodayPractice();
-    isLoopPlaying = true;
-    currentRepeatStep = 1;
-    updatePlayBtnUI();
-    runOneLoopCycle();
-  }
-
-  function stopPlayLoop() {
-    isLoopPlaying = false;
-    currentRepeatStep = 0;
-    window.speechSynthesis.cancel();
-    clearTimeout(pauseTimer);
-    clearInterval(countdownInterval);
-    updatePlayBtnUI();
-    renderRepeatDots();
-  }
-
-  function updatePlayBtnUI() {
-    const btn = document.getElementById("playPauseBtn");
-    if (isLoopPlaying) {
-      btn.textContent = "⏸ 暂停跟读循环";
-      btn.classList.add("playing");
-    } else {
-      btn.textContent = "▶ 开始跟读循环";
-      btn.classList.remove("playing");
-    }
-  }
-
-  function runOneLoopCycle() {
-    if (!isLoopPlaying) return;
-    const totalRepeats = appState.settings.repeatTimes;
-    const item = getTodayQueue()[currentQueueIndex];
-
-    if (currentRepeatStep > totalRepeats) {
-      // 当前句全部遍数完成，记录为已完成新句
-      if (!appState.progress.completedSentenceIds.includes(item.id)) {
-        appState.progress.completedSentenceIds.push(item.id);
-        saveState();
-        renderAll();
-      }
-      stopPlayLoop();
-      document.getElementById("loopStatusText").textContent = `✅ 本句 ${totalRepeats} 遍已完成！点“下一句”继续`;
-      showToast(`太棒了！${item.id} 已完成 ${totalRepeats} 遍跟读`);
-      return;
-    }
-
-    renderRepeatDots();
-
-    // 计算当前遍语速
-    let rate = 0.98;
-    let modeLabel = "自然连读";
-    if (appState.settings.playMode === "slow") {
-      rate = 0.72;
-      modeLabel = "慢速单读";
-    } else if (appState.settings.playMode === "mix") {
-      rate = currentRepeatStep === 1 ? 0.72 : 0.98;
-      modeLabel = currentRepeatStep === 1 ? "首遍慢速拆音" : "自然连读跟进";
-    }
-
-    document.getElementById("loopStatusText").textContent = `🔊 第 ${currentRepeatStep}/${totalRepeats} 遍 · ${modeLabel}中...`;
-
-    speakText(item.en, rate, () => {
-      if (!isLoopPlaying) return;
-      // 朗读完毕，进入留白跟读停顿时间
-      startPauseCountdown(appState.settings.pauseSec, () => {
-        currentRepeatStep++;
-        runOneLoopCycle();
-      });
-    });
-  }
-
-  function startPauseCountdown(seconds, onDone) {
-    let left = seconds;
-    document.getElementById("loopStatusText").textContent = `🗣️ 轮到你开口跟读（停顿 ${left.toFixed(1)}s）`;
-
-    countdownInterval = setInterval(() => {
-      left = Math.max(0, left - 0.1);
-      if (left > 0 && isLoopPlaying) {
-        document.getElementById("loopStatusText").textContent = `🗣️ 轮到你开口跟读（停顿 ${left.toFixed(1)}s）`;
-      }
-    }, 100);
-
-    pauseTimer = setTimeout(() => {
-      clearInterval(countdownInterval);
-      if (isLoopPlaying && onDone) onDone();
-    }, seconds * 1000);
-  }
-
-  /**
-   * =================================================================
-   * 5. 切换句子、推进天数、设置面板交互
-   * =================================================================
-   */
-  function setPlayMode(mode) {
-    appState.settings.playMode = mode;
-    saveState();
-    renderAll();
-    if (isLoopPlaying) {
-      stopPlayLoop();
-      startPlayLoop();
-    }
-  }
-
-  function prevSentence() {
-    stopPlayLoop();
-    const queue = getTodayQueue();
-    currentQueueIndex = (currentQueueIndex - 1 + queue.length) % queue.length;
-    document.getElementById("loopStatusText").textContent = "准备就绪 · 点击下方开始自动跟读";
-    renderAll();
-  }
-
-  function nextSentence() {
-    stopPlayLoop();
-    const queue = getTodayQueue();
-    currentQueueIndex = (currentQueueIndex + 1) % queue.length;
-    document.getElementById("loopStatusText").textContent = "准备就绪 · 点击下方开始自动跟读";
-    renderAll();
-  }
-
-  function toggleZhBlur() {
-    isZhBlurred = !isZhBlurred;
-    document.getElementById("cardZh").classList.toggle("zh-hidden", isZhBlurred);
-  }
-
-  function advanceDayManually() {
-    stopPlayLoop();
-    appState.progress.dayNumber += 1;
-    appState.progress.startOffset = (appState.progress.startOffset + appState.settings.dailyStep) % SENTENCE_POOL.length;
-    currentQueueIndex = 0;
-    saveState();
-    renderAll();
-    showToast(`已按“每日新增 +${appState.settings.dailyStep} 句”向前滚动推进！`);
-  }
-
-  function openSettings() {
-    stopPlayLoop();
-    tempSettings = { ...appState.settings };
-    syncSettingsModalUI();
-    document.getElementById("settingsModal").classList.add("open");
-  }
-
-  function closeSettings() {
-    document.getElementById("settingsModal").classList.remove("open");
-  }
-
-  function selectOpt(key, val) {
-    tempSettings[key] = val;
-    // 强约束：每日新增不能超过每日练习量
-    if (tempSettings.dailyStep > tempSettings.dailyCount) {
-      tempSettings.dailyStep = tempSettings.dailyCount;
-      showToast("每日新增步长不能超过每日练习句数，已自动对齐");
-    }
-    syncSettingsModalUI();
-  }
-
-  function syncSettingsModalUI() {
-    const map = {
-      optDailyCount: tempSettings.dailyCount,
-      optDailyStep: tempSettings.dailyStep,
-      optRepeatTimes: tempSettings.repeatTimes,
-      optPauseSec: tempSettings.pauseSec,
-      optUnlockRule: tempSettings.unlockRule
-    };
-    Object.entries(map).forEach(([groupId, currentVal]) => {
-      const btns = document.querySelectorAll(`#${groupId} .pill-opt`);
-      btns.forEach(btn => {
-        const btnVal = btn.getAttribute("data-val");
-        btn.classList.toggle("selected", String(btnVal) === String(currentVal));
-      });
-    });
-  }
-
-  function saveAndApplySettings() {
-    appState.settings = { ...tempSettings };
-    saveState();
-    closeSettings();
-    renderAll();
-    showToast("设置已保存并生效");
-  }
-
-  function handleAiEntryClick() {
-    const btn = document.getElementById("aiEntryBtn");
-    if (btn.classList.contains("locked")) {
-      showToast("累计练习满 10 天或完成 20 句新句后自动解锁（可在设置里切快速体验）");
-    } else {
-      document.getElementById("aiModal").classList.add("open");
-    }
-  }
-
-  function closeAiModal() {
-    document.getElementById("aiModal").classList.remove("open");
-  }
-
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    setTimeout(() => el.classList.remove("show"), 2600);
-  }
-
-  // 初始化语音引擎与页面渲染
-  if (window.speechSynthesis) {
-    window.speechSynthesis.onvoiceschanged = () => {};
-  }
-  renderAll();
+  buildLib(); refreshItems(); renderOpts(); renderMain();
+}
+init();
 </script>
 </body>
 </html>
