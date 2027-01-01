@@ -97,6 +97,11 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .page h2{font-size:24px;margin:6px 4px 14px}
 .box{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px}
 .box h4{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.daybar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.daybar h4{margin:0}
+.daynav{display:flex;gap:6px;flex:none}
+.daynav button{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--primary)}
+.daynav button:disabled{opacity:.38;cursor:default}
 .opt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px;border-radius:14px;
   background:var(--bg);margin-bottom:8px;text-align:left;border:2px solid transparent}
 .opt.on{border-color:var(--primary);background:var(--soft)}
@@ -244,8 +249,13 @@ const S = Object.assign({
   speed: 1, gap: 1, name: '', custom: [], marks: {}
 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
-// 跨天：昨天已完成 → 窗口前滑一天；没完成 → 继续昨天的那组
-if (S.dayDate !== today()) { if (S.done) { S.day++; S.done = false; S.pos = { r: 0, i: 0, k: 0 }; } S.dayDate = today(); }
+// 跨天：前一天练过（无论是否跑完 4 轮）→ 次日自动前滑一天；完全没练过则保留
+if (S.dayDate !== today()) {
+  if (S.done || S.time > 0 || S.pos.r > 0 || S.pos.i > 0 || S.pos.k > 0) {
+    S.day++; S.done = false; S.pos = { r: 0, i: 0, k: 0 };
+  }
+  S.dayDate = today();
+}
 if (S.timeDate !== today()) { S.time = 0; S.timeDate = today(); }
 save();
 
@@ -432,7 +442,7 @@ function renderPlan() {
       <p class="hint">每句每天读满 20 遍；每句会在连续约 ${Math.ceil(W() / step())} 天里反复出现。滚到第 ${N} 句后自动回到第 1 句继续循环。</p>
       <details style="margin-top:10px"><summary>查看完整滚动计划 ▾</summary><div style="margin-top:8px">${lines}</div></details>
     </div>
-    <div class="box"><h4>第 ${S.day + 1} 天 · 今日列表（${rangeText(S.day)}）</h4>${todayList}</div>
+    <div class="box"><div class="daybar"><h4>第 ${S.day + 1} 天 · 今日列表（${rangeText(S.day)}）</h4><div class="daynav"><button data-day="-1" ${S.day <= 0 ? 'disabled' : ''}>‹ 上一天</button><button data-day="1">下一天 ›</button></div></div>${todayList}</div>
     <div class="box"><h4>「没读好」回看（${marked.length}）</h4>${markList}</div>`;
 }
 
@@ -496,11 +506,15 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   if (b.dataset.v === 'v-main') { lastFitId = null; renderMain(); }
 });
 $('#planPage').onclick = e => {
-  const el = e.target.closest('[data-plan],[data-pv],[data-unmark]'); if (!el) return;
+  const el = e.target.closest('[data-plan],[data-day],[data-pv],[data-unmark]'); if (!el) return;
   if (el.dataset.plan) {
     const v = +el.dataset.plan; if (v === S.plan) return;
     pause(); S.base = dayStart(S.day); S.plan = v; S.day = 0; S.done = false; S.pos = { r: 0, i: 0, k: 0 };
     refreshItems(); save(); renderPlan(); renderMain(); toast(`已切换：${v} 句/天，次日 +${PLANS[v]} 句`);
+  } else if (el.dataset.day) {
+    const d = S.day + (+el.dataset.day); if (d < 0) return;
+    pause(); S.day = d; S.done = false; S.pos = { r: 0, i: 0, k: 0 }; S.dayDate = today();
+    refreshItems(); lastFitId = null; save(); renderPlan(); renderMain(); toast(`已切到第 ${S.day + 1} 天（${rangeText(S.day)}）`);
   } else if (el.dataset.pv) { const it = byId(el.dataset.pv); if (it) previewOnce(it); }
   else if (el.dataset.unmark) { delete S.marks[el.dataset.unmark]; save(); renderPlan(); }
 };
