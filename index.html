@@ -275,7 +275,7 @@ const step = () => PLANS[S.plan] || 4;
 const W = () => Math.min(S.plan, LIB.length);
 const dayStart = d => { const N = LIB.length; return ((S.base + d * step()) % N + N) % N; };
 const dayItems = d => { const N = LIB.length, s = dayStart(d); return Array.from({ length: W() }, (_, j) => LIB[(s + j) % N]); };
-const estDays = () => { const N = LIB.length, w = W(); return N <= w ? 1 : Math.ceil((N - w) / step()) + 1; };
+const estDays = () => Math.max(1, Math.ceil(LIB.length / step()));
 const byId = id => LIB.find(x => x.id === id);
 function refreshItems() {
   if (!LIB.length) { items = []; return; }
@@ -439,7 +439,7 @@ function renderPlan() {
       <div class="stat"><span>词库总句数</span><em>${N} 句</em></div>
       <div class="stat"><span>每天 / 次日新增</span><em>${W()} 句 / +${step()} 句</em></div>
       <div class="stat"><span>预计滚完一遍</span><em class="blue">${est} 天</em></div>
-      <p class="hint">每句每天读满 20 遍；每句会在连续约 ${Math.ceil(W() / step())} 天里反复出现。滚到第 ${N} 句后自动回到第 1 句继续循环。</p>
+      <p class="hint">每句每天读满 20 遍；滚到第 ${N} 句后会自动绕回第 1 句补齐首尾轮次（持续循环），确保每句读到的天数一致。</p>
       <details style="margin-top:10px"><summary>查看完整滚动计划 ▾</summary><div style="margin-top:8px">${lines}</div></details>
     </div>
     <div class="box"><div class="daybar"><h4>第 ${S.day + 1} 天 · 今日列表（${rangeText(S.day)}）</h4><div class="daynav"><button data-day="-1" ${S.day <= 0 ? 'disabled' : ''}>‹ 上一天</button><button data-day="1">下一天 ›</button></div></div>${todayList}</div>
