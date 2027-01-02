@@ -229,7 +229,7 @@ textarea{min-height:120px;resize:vertical}
 /* ================= 常量 ================= */
 const KEY = 'ea_minimal_v1';
 const REPS = 5, ROUNDS = 4;
-const PLANS = { 5: 1, 8: 2, 10: 3 };          // 每日句数 -> 次日新增
+const PLANS = { 5: 1, 8: 2, 10: 4 };          // 每日句数 -> 次日新增
 const TAGS = ['连读卡壳', '爆破音', '生词', '语序'];
 const NOTE_FIELDS = [['linking','连读 / 爆破音'],['modern_us','2026 现代美国人说法'],['scene','适用场景'],['alt','延伸替换'],['pitfall','易错点']];
 const INTRO = { // 自我介绍句：名字替换模板
@@ -271,7 +271,7 @@ function buildLib() {
     return it;
   });
 }
-const step = () => PLANS[S.plan] || 3;
+const step = () => PLANS[S.plan] || 4;
 const W = () => Math.min(S.plan, LIB.length);
 const dayStart = d => { const N = LIB.length; return ((S.base + d * step()) % N + N) % N; };
 const dayItems = d => { const N = LIB.length, s = dayStart(d); return Array.from({ length: W() }, (_, j) => LIB[(s + j) % N]); };
